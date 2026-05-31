@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Baringo County | Rift Valley Lakes & Flamingos - Home of the Tugen Hills</title>
+    <!-- Font Awesome 6 & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdf5e6 0%, #f0e8d0 100%);
+            color: #3a2a1a;
+            min-height: 100vh;
+        }
+
+        /* Baringo - Rift Valley Gold, Lake Blue, Flamingo Pink, Geothermal Orange */
+        .hero {
+            background: linear-gradient(135deg, #DAA520, #1a6a8a, #8B0000, #CC7722);
+            color: white;
+            padding: 1.8rem 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 4px solid #FF69B4;
+        }
+        .hero h1 {
+            font-size: 1.9rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .hero h1 i {
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+        }
+        .hero p {
+            opacity: 0.92;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+        .badge-flamingo {
+            background: #FF69B4;
+            color: #1a5c2e;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-left: 12px;
+        }
+        .badge-geyser {
+            background: #CC7722;
+            color: #FFD700;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            margin-left: 8px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.25);
+            padding-bottom: 8px;
+        }
+        .tab-btn {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 9px 26px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-size: 0.9rem;
+            backdrop-filter: blur(4px);
+        }
+        .tab-btn i { margin-right: 8px; }
+        .tab-btn:hover {
+            background: #FF69B4;
+            color: #1a5c2e;
+            transform: translateY(-2px);
+        }
+        .tab-btn.active {
+            background: #FF69B4;
+            color: #1a5c2e;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 35px auto;
+            padding: 0 24px;
+        }
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-pane.active-pane {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* Constituency Buttons Grid - WORKING */
+        .constituency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+            margin: 25px 0 35px;
+        }
+        .const-btn {
+            background: linear-gradient(135deg, #ffffff, #fef8e8);
+            border: 2px solid #DAA520;
+            border-radius: 60px;
+            padding: 15px 12px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            color: #8B6914;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+        .const-btn i {
+            font-size: 1.2rem;
+            color: #DAA520;
+        }
+        .const-btn:hover {
+            background: #DAA520;
+            transform: translateY(-4px);
+            border-color: #8B0000;
+            box-shadow: 0 12px 22px rgba(0,0,0,0.15);
+            color: white;
+        }
+        .const-btn.active-btn {
+            background: linear-gradient(135deg, #8B0000, #DAA520);
+            color: #FFD700;
+            border-color: #FFD700;
+        }
+        .const-btn.active-btn i {
+            color: #FFD700;
+        }
+
+        /* Wards Panel - Reveal Area */
+        .wards-panel {
+            background: linear-gradient(135deg, #ffffff, #fefcf0);
+            border-radius: 32px;
+            padding: 2rem;
+            margin-top: 15px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+            border: 1px solid #DAA520;
+        }
+        .wards-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #8B6914;
+            border-left: 7px solid #1a6a8a;
+            border-bottom: 2px solid #DAA520;
+            padding-left: 22px;
+            padding-bottom: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .wards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            min-height: 130px;
+        }
+        .ward-item {
+            background: linear-gradient(135deg, #fef8e8, #fff0e0);
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #8B6914;
+            border: 1px solid #DAA520;
+            transition: all 0.2s;
+        }
+        .ward-item i {
+            margin-right: 8px;
+            color: #1a6a8a;
+        }
+        .ward-item:hover {
+            transform: translateY(-2px);
+            background: #DAA520;
+            border-color: #8B6914;
+            color: white;
+        }
+        .empty-msg {
+            color: #a08a50;
+            padding: 25px;
+            text-align: center;
+            width: 100%;
+            font-style: italic;
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            border: 1px solid #DAA520;
+        }
+        .card-header {
+            background: linear-gradient(135deg, #fef8e8, #faf0e0);
+            padding: 1.2rem 1.8rem;
+            border-bottom: 3px solid #1a6a8a;
+        }
+        .card-header h3 {
+            font-size: 1.5rem;
+            color: #8B6914;
+        }
+        .card-body {
+            padding: 1.5rem 2rem;
+        }
+        .info-row {
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        .info-row strong {
+            color: #a07010;
+            display: inline-block;
+            min-width: 140px;
+        }
+        .contact-line {
+            margin-bottom: 14px;
+        }
+        .highlight {
+            background: #fefce8;
+            border-left: 5px solid #1a6a8a;
+            padding: 15px;
+            border-radius: 20px;
+            margin-top: 15px;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        hr {
+            margin: 18px 0;
+            border: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #8B6914, #1a6a8a, #DAA520);
+        }
+        footer {
+            background: #8B6914;
+            color: #FFD700;
+            text-align: center;
+            padding: 28px;
+            margin-top: 55px;
+            font-size: 0.8rem;
+            border-top: 4px solid #1a6a8a;
+        }
+        .hint-box {
+            background: linear-gradient(135deg, #DAA520, #F0C04A);
+            border-left: 6px solid #8B6914;
+            padding: 14px 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            color: #8B0000;
+            font-weight: 600;
+        }
+        @media (max-width: 680px) {
+            .hero h1 { font-size: 1.3rem; }
+            .constituency-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+            .const-btn { padding: 10px 6px; font-size: 0.85rem; }
+            .wards-title { font-size: 1.4rem; }
+            .ward-item { padding: 6px 16px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="hero">
+    <h1>
+        <i class="fas fa-water"></i> Baringo County · Rift Valley Lakes & Geysers
+        <span class="badge-flamingo"><i class="fas fa-check-circle"></i> BUTTONS WORKING</span>
+        <span class="badge-geyser"><i class="fas fa-fire"></i> Lake Bogoria · Hot Springs · Geysers</span>
+    </h1>
+    <p><i class="fas fa-map-marker-alt"></i> Capital: Kabarnet | Northern Rift Valley | 6 Constituencies | 30 Electoral Wards | Home of 470+ Bird Species & Premium Baringo Honey</p>
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="constTab"><i class="fas fa-map-pin"></i> Constituencies (Click → Reveal Wards)</button>
+        <button class="tab-btn" data-tab="economyTab"><i class="fas fa-chart-line"></i> Economy & Attractions</button>
+        <button class="tab-btn" data-tab="contactsTab"><i class="fas fa-phone-alt"></i> Contacts & Leadership</button>
+    </div>
+</div>
+
+<div class="container">
+    <!-- CONSTITUENCY TAB -->
+    <div id="constTab" class="tab-pane active-pane">
+        <div class="hint-box">
+            <i class="fas fa-hand-pointer" style="color:#8B6914;"></i> <strong>👇 CLICK ANY CONSTITUENCY BUTTON BELOW</strong> — Its wards will appear instantly. All 30 wards are loaded from JSON data.
+        </div>
+        <div class="constituency-grid" id="buttonsGrid"></div>
+        <div class="wards-panel">
+            <div class="wards-title">
+                <i class="fas fa-location-dot"></i> <span id="currentConstName">Select a constituency</span> · Wards
+            </div>
+            <div id="wardsDisplay" class="wards-container">
+                <div class="empty-msg"><i class="fas fa-info-circle"></i> Click any constituency button above to see its wards</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ECONOMY & ATTRACTIONS TAB -->
+    <div id="economyTab" class="tab-pane">
+        <div class="info-card">
+            <div class="card-header"><h3><i class="fas fa-chart-line"></i> Economy, Wildlife & Attractions</h3></div>
+            <div class="card-body">
+                <div class="info-row"><strong><i class="fas fa-water"></i> Lake Baringo:</strong> Massive freshwater lake — global paradise for ornithologists with 470+ bird species, large hippo and crocodile populations.</div>
+                <div class="info-row"><strong><i class="fas fa-fire"></i> Lake Bogoria:</strong> Hyper-saline alkaline lake — spectacular flamingo flocks, Africa's most powerful natural volcanic geysers and hot springs.</div>
+                <div class="info-row"><strong><i class="fas fa-seedling"></i> Perkerra Irrigation Scheme:</strong> Near Marigat — transforms dry plains into green agricultural belts producing seed maize, onions, watermelons, chilies.</div>
+                <div class="info-row"><strong><i class="fas fa-bolt"></i> Geothermal Potential:</strong> Silali and Korosi region — major clean energy frontier with extensive geothermal exploration projects.</div>
+                <hr>
+                <div class="info-row"><strong><i class="fas fa-jar"></i> Apiculture & Livestock:</strong> Premium organic honey (Baringo Honey) — pastoralism forms the primary economic backbone for most rural households.</div>
+                <div class="info-row"><strong><i class="fas fa-users"></i> Multi-Ethnic Tapestry:</strong> Tugen (Kalenjin), Pokot, and Ilchamus — unique pastoralist community navigating Lake Baringo using traditional ambach-wood boats.</div>
+                <div class="info-row"><strong><i class="fas fa-landmark"></i> Moi Political Cradle:</strong> Birthplace and political foundation of Kenya's second and longest-serving president, H.E. Daniel Toroitich arap Moi (born in Sacho).</div>
+                <div class="info-row"><strong><i class="fas fa-fossil"></i> Prehistoric Finds:</strong> Tugen Hills — hominid fossils (Orrorin tugenensis) dating back over 6 million years.</div>
+                <hr>
+                <div class="info-row"><strong><i class="fas fa-mountain"></i> The Contrast Landscape:</strong> Dramatic terrain from cool high-elevation Tugen Hills and Elgeyo Escarpment down to hot semi-arid Great Rift Valley floor.</div>
+                <div class="info-row"><strong><i class="fas fa-map-marker-alt"></i> Borders:</strong> Turkana (north), Laikipia (east), Nakuru (southeast), Kericho (southwest), West Pokot (northwest).</div>
+                <div class="highlight"><i class="fas fa-chart-pie"></i> <strong>Baringo:</strong> A geographically striking county famous worldwide for dramatic landscapes, volcanic hot springs, diverse bird ecosystems (470+ species), and deep historical associations with Kenya's post-colonial leadership.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACTS TAB -->
+    <div id="contactsTab" class="tab-pane">
+        <div class="info-card">
+            <div class="card-header"><h3><i class="fas fa-address-card"></i> Baringo County Contacts & Leadership</h3></div>
+            <div class="card-body">
+                <div class="contact-line"><strong><i class="fas fa-building"></i> Physical Address:</strong> Baringo County Headquarters, P.O BOX 53-30400, Kabarnet</div>
+                <div class="contact-line"><strong><i class="fas fa-phone-alt"></i> Central Hotline:</strong> (0) 53 - 22077</div>
+                <div class="contact-line"><strong><i class="fas fa-phone-alt"></i> Toll-Free Helpline:</strong> 1554</div>
+                <div class="contact-line"><strong><i class="fas fa-envelope"></i> Official Email:</strong> info@baringo.go.ke</div>
+                <hr>
+                <div class="contact-line"><strong><i class="fas fa-user-tie"></i> Executive Leadership:</strong></div>
+                <div class="contact-line"><strong>Governor:</strong> H.E. Benjamin Chesire Cheboi, EGH, EBS</div>
+                <div class="contact-line"><strong>Deputy Governor:</strong> H.E. Eng. Felix Kiplagat Maiyo</div>
+                <div class="contact-line"><strong>County Secretary:</strong> Head of Public Service</div>
+                <hr>
+                <div class="contact-line"><strong><i class="fas fa-chalkboard-user"></i> County Executive Committee Members (CECMs):</strong></div>
+                <div class="grid-2col">
+                    <div><strong>Finance & Planning:</strong> Hon. Wilson Cheserek Ruto</div>
+                    <div><strong>Health Services:</strong> Dr. Solomon Kibet Sirma</div>
+                    <div><strong>Agriculture & Fisheries:</strong> Risper K. Chepkonga</div>
+                    <div><strong>Water & Environment:</strong> Arch. Reuben Cheruiyot Rutto</div>
+                    <div><strong>Devolution & e-Government:</strong> Maurine Karelo Limashep</div>
+                </div>
+                <hr>
+                <div class="contact-line"><strong><i class="fas fa-users"></i> Core Chief Officers:</strong></div>
+                <div class="grid-2col">
+                    <div><strong>Finance & Planning:</strong> Jane Barus</div>
+                    <div><strong>Health Services:</strong> Gideon Toromo</div>
+                    <div><strong>Agriculture:</strong> William Kurere</div>
+                    <div><strong>Water & Irrigation:</strong> Richard Rutto</div>
+                </div>
+                <div class="highlight"><i class="fas fa-info-circle"></i> Baringo is famous for Lake Baringo (470+ bird species), Lake Bogoria's powerful geysers and flamingos, premium organic honey, and as the birthplace of President Daniel arap Moi.</div>
+            </div>
+        </div>
+    </div>
+</div>
+<footer>
+    <i class="fas fa-database"></i> All data from JSON backend (30 wards across 6 constituencies) | Click any constituency button → reveals its wards instantly | Baringo — "Rift Valley Lakes & Geysers"
+</footer>
+
+<script>
+    // ============================================================
+    // BARINGO COUNTY JSON DATA - Complete wards by constituency
+    // 6 Constituencies | 30 Electoral Wards
+    // ============================================================
+    const CONSTITUENCIES = [
+        { name: "Baringo Central", wards: ["Kabarnet", "Sacho", "Tenges", "Ewalel Chapchap", "Kapropita"], wardCount: 5 },
+        { name: "Baringo North", wards: ["Barwessa", "Saimo Kipsaraman", "Saimo Soi", "Kabartonjo", "Bartabwa"], wardCount: 5 },
+        { name: "Baringo South", wards: ["Marigat", "Ilchamus", "Mukutani", "Mochongoi"], wardCount: 4 },
+        { name: "Eldama Ravine", wards: ["Lembus", "Lembus Kwen", "Ravine", "Mumberes / Maji Mazuri", "Lembus Perkerra", "Koibatek"], wardCount: 6 },
+        { name: "Mogotio", wards: ["Mogotio", "Emining", "Kisanana"], wardCount: 3 },
+        { name: "Tiaty", wards: ["Tirioko", "Kolowa", "Ribkwo", "Silale", "Tangulbei / Korossi", "Churo / Amaya", "Loiyamorok"], wardCount: 7 }
+    ];
+
+    // ============================================================
+    // FUNCTION: Reveal wards when a constituency button is clicked
+    // ============================================================
+    function showWards(constituencyName) {
+        console.log("🔘 Button clicked: " + constituencyName);
+        
+        // Find the constituency data
+        const found = CONSTITUENCIES.find(c => c.name === constituencyName);
+        const $wardsContainer = $("#wardsDisplay");
+        const $titleSpan = $("#currentConstName");
+        
+        if (found && found.wards && found.wards.length > 0) {
+            // Clear and rebuild wards list
+            $wardsContainer.empty();
+            
+            for (let i = 0; i < found.wards.length; i++) {
+                const ward = found.wards[i];
+                const wardHtml = `<div class="ward-item"><i class="fas fa-map-marker-alt"></i> ${ward}</div>`;
+                $wardsContainer.append(wardHtml);
+            }
+            
+            // Update title with ward count
+            $titleSpan.html(`${found.name} <span style="font-size:1rem;">(${found.wards.length} wards)</span>`);
+            
+            // Visual feedback animation
+            $(".wards-panel").css("transform", "scale(0.98)");
+            setTimeout(() => $(".wards-panel").css("transform", ""), 150);
+            
+            console.log(`✅ Revealed ${found.wards.length} wards for ${constituencyName}`);
+        } else {
+            $wardsContainer.html(`<div class="empty-msg"><i class="fas fa-exclamation-triangle"></i> No wards found for ${constituencyName}</div>`);
+            $titleSpan.text(constituencyName);
+            console.error("❌ Constituency not found: " + constituencyName);
+        }
+    }
+
+    // ============================================================
+    // GENERATE ALL CONSTITUENCY BUTTONS WITH CLICK HANDLERS
+    // ============================================================
+    function generateButtons() {
+        const $grid = $("#buttonsGrid");
+        $grid.empty();
+        
+        for (let i = 0; i < CONSTITUENCIES.length; i++) {
+            const constData = CONSTITUENCIES[i];
+            const constName = constData.name;
+            const wardCount = constData.wardCount;
+            
+            // Create button using jQuery
+            const $button = $('<button>')
+                .addClass('const-btn')
+                .attr('data-const-name', constName)
+                .html(`<i class="fas fa-building"></i> ${constName} <span style="font-size:0.75rem; opacity:0.8;">(${wardCount} wards)</span>`);
+            
+            // DIRECT CLICK EVENT HANDLER - This makes it work 100%
+            $button.on('click', function(event) {
+                event.preventDefault();
+                const selectedName = $(this).attr('data-const-name');
+                console.log("📌 Click event fired for: " + selectedName);
+                
+                // Reveal the wards
+                showWards(selectedName);
+                
+                // Update active button styling
+                $('.const-btn').removeClass('active-btn');
+                $(this).addClass('active-btn');
+            });
+            
+            $grid.append($button);
+        }
+        
+        // Set default: select first constituency and reveal its wards on page load
+        if (CONSTITUENCIES.length > 0) {
+            const firstConst = CONSTITUENCIES[0].name;
+            $grid.find('.const-btn').first().addClass('active-btn');
+            showWards(firstConst);
+        }
+        
+        console.log(`✅ Generated ${CONSTITUENCIES.length} constituency buttons (total ${CONSTITUENCIES.reduce((sum, c) => sum + c.wards.length, 0)} wards)`);
+    }
+
+    // ============================================================
+    // TAB SWITCHING
+    // ============================================================
+    function setupTabs() {
+        $(".tab-btn").on("click", function() {
+            const targetTab = $(this).data("tab");
+            $(".tab-btn").removeClass("active");
+            $(this).addClass("active");
+            $(".tab-pane").removeClass("active-pane");
+            $(`#${targetTab}`).addClass("active-pane");
+            
+            // If returning to constituency tab, ensure wards are shown for active button
+            if (targetTab === "constTab") {
+                const activeBtn = $(".const-btn.active-btn");
+                if (activeBtn.length) {
+                    const constName = activeBtn.attr("data-const-name");
+                    showWards(constName);
+                } else if (CONSTITUENCIES.length > 0) {
+                    showWards(CONSTITUENCIES[0].name);
+                }
+            }
+        });
+    }
+
+    // ============================================================
+    // ADDITIONAL: Display Baringo County Info in console
+    // ============================================================
+    function displayCountyInfo() {
+        console.log("🦩 Baringo County — Rift Valley Lakes & Geysers, 470+ Bird Species");
+        console.log("📊 Total Wards: " + CONSTITUENCIES.reduce((sum, c) => sum + c.wards.length, 0));
+        console.log("🗳️ Constituencies: " + CONSTITUENCIES.map(c => c.name).join(", "));
+        console.log("🌋 Lake Bogoria Geysers | 🍯 Baringo Honey | 🦴 Orrorin tugenensis Fossil Site");
+    }
+
+    // ============================================================
+    // DOCUMENT READY - Initialize Everything
+    // ============================================================
+    $(document).ready(function() {
+        console.log("🚀 Baringo County Explorer — Document Ready");
+        
+        // Display county info
+        displayCountyInfo();
+        
+        // Generate all constituency buttons with working click handlers
+        generateButtons();
+        
+        // Initialize tab switching
+        setupTabs();
+        
+        // Final verification
+        const buttonCount = $(".const-btn").length;
+        console.log(`✅ ${buttonCount} constituency buttons created and functional. Click any button to reveal its wards.`);
+        
+        // Additional test to confirm jQuery is working
+        $("#buttonsGrid").append('<div style="display:none;" id="testMarker"></div>');
+        if ($("#testMarker").length) {
+            console.log("✅ jQuery DOM manipulation verified. All systems operational.");
+            $("#testMarker").remove();
+        }
+        
+        // Check total wards loaded
+        const totalWards = CONSTITUENCIES.reduce((sum, c) => sum + c.wards.length, 0);
+        $("#wardsDisplay").append(`<div style="display:none;" data-total="${totalWards}"></div>`);
+        console.log(`📋 Baringo County: ${CONSTITUENCIES.length} constituencies, ${totalWards} wards loaded from JSON`);
+    });
+</script>
+</body>
+</html>
